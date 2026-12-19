@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>(function(){var t="noche";try{t=localStorage.getItem("tema")||"noche"}catch(e){}var r=document.documentElement;r.setAttribute("data-tema",t);r.setAttribute("data-theme",t==="dia"?"light":"dark")})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEDEARs · @brandoniagustin</title>
+<style>
+  :root{--bg:#0d1117;--panel:#151b23;--panel2:#1b222c;--line:#2a333f;--txt:#e6edf3;--mut:#8b97a6;--up:#2fbf71;--down:#f0616d;--acc:#d6a84b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+  main{padding:20px 28px 10px;display:flex;flex-direction:column;gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+  .card h2{margin:0 0 4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);font-weight:700}
+  .card .bajada{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--mut)}
+  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .kpi .n{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .kpi .s{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi .v{font-size:26px;font-weight:800;margin-top:6px}
+  .kpi .d{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:6px}
+  .kpi svg{width:100%;height:34px;display:block;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+  .chip{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .chip.on{color:var(--txt);border-color:var(--line2);background:var(--chip)}
+  .chip.per.on{background:var(--acc);color:#0b1220;border-color:var(--acc)}
+  .sep{flex:1}
+  .graf{position:relative}
+  .graf svg{width:100%;height:auto;display:block}
+  .tip{position:absolute;pointer-events:none;background:var(--tip);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;white-space:nowrap;display:none;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .tip b{display:block;margin-bottom:3px}
+  .tip span{display:flex;justify-content:space-between;gap:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{color:var(--mut);font-weight:600;font-size:12px;text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:7px 10px;border-bottom:1px solid var(--row);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  td:first-child{white-space:normal}
+  td small{color:var(--mut)}
+  tr.grupo td{color:var(--acc);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:14px;border-bottom:1px solid var(--line)}
+  tbody tr:not(.grupo):hover td{background:var(--hover)}
+  .scroll{overflow-x:auto}
+  .grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+  .vacio{color:var(--mut);font-size:13px;padding:12px 0}
+  footer{color:var(--mut);font-size:12px;padding:6px 28px 28px;line-height:1.6}
+  footer .disc{margin-top:6px}
+  @media (max-width:1300px){ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:1000px){ main{padding:16px} .grid2{grid-template-columns:1fr} footer{padding:6px 16px 24px} }
+  @media (max-width:620px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .kpi .v{font-size:22px} }
+</style>
+<style>
+  .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpi .v small{font-size:14px;font-weight:600;color:var(--mut)}
+  .grid2c{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+  td.tk{font-weight:800} td.tk small{font-weight:400;margin-left:6px}
+  .nota{color:var(--mut);font-size:12px;margin-top:8px;line-height:1.5}
+  .mov2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .mov2 h3{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  .mov2 table td{padding:6px 6px}
+  .solapas{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .solapas button{font:inherit;font-size:13.5px;font-weight:600;padding:6px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer}
+  .solapas button.on{color:var(--txt);border-color:var(--acc);background:var(--chip)}
+  .solapas input[type=search]{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--txt);width:220px;margin-left:auto}
+  .solapas label{font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:6px;cursor:pointer}
+  #tabla th{cursor:pointer;user-select:none} #tabla th:hover{color:var(--txt)} #tabla th.ord{color:var(--acc)}
+  .tablabox{max-height:620px;overflow:auto} .tablabox thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+  .cara{color:var(--t-red2)} .barata{color:var(--t-up2)}
+  @media (max-width:1300px){ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:1000px){ .grid2c,.mov2{grid-template-columns:1fr} .solapas input[type=search]{margin-left:0;width:100%} }
+</style>
+<style id="tema-dia-noche">
+:root{--line2:#3a4656;--row:#212935;--hover:#18202a;--track:#1f2731;--deep:#111720;--hi:#fff;--txt2:#c9d1d9;--tip:#0d1117f2;--soft:#ffffff0d;--chip:#232b36;
+ --tint-up:#1f3a2b;--tint-down:#3a1f24;--tint-usd:#123a3c;--tint-dl:#3a3018;--t-gold:#e9cf98;--t-up2:#5fd395;--t-blue2:#8fb0f5;--t-red2:#e58b89;color-scheme:dark}
+:root[data-tema=dia]{--bg:#f4f6f9;--panel:#ffffff;--panel2:#eef1f5;--line:#d9dee5;--txt:#1b2129;--mut:#5d6878;--up:#15803d;--down:#c62f3a;--acc:#b7861b;
+ --line2:#c3cad3;--row:#e6e9ee;--hover:#f0f3f7;--track:#e4e8ee;--deep:#f7f9fb;--hi:#0f1720;--txt2:#38424f;--tip:#fffffff5;--soft:#0000000a;--chip:#e9edf2;
+ --tint-up:#dcf3e4;--tint-down:#fbe1e3;--tint-usd:#d8f1f2;--tint-dl:#f6ecd2;--t-gold:#8a6414;--t-up2:#15803d;--t-blue2:#2f5fd0;--t-red2:#b4232f;color-scheme:light}
+:root[data-tema=dia] body{background:var(--bg);color:var(--txt)}
+:root[data-tema=dia] [style*="box-shadow"],:root[data-tema=dia] .tip{box-shadow:0 6px 24px rgba(20,30,45,.14)!important}
+[stroke="var(--line2)"]{stroke:var(--line2)}[stroke="var(--mut)"]{stroke:var(--mut)}[stroke="var(--row)"]{stroke:var(--row)}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@1,600&family=Inter:wght@300;900&display=swap" rel="stylesheet">
+<style id="cabecera-argy">
+/* cabecera común del sitio (mismo estilo que FCI) */
+:root{--acab-hi:#fff;--acab-mut:#8b97a6;--acab-txt:#e6edf3;--acab-line:#2a333f;--acab-cel:#74acdf;--acab-sombra:0 2px 10px rgba(13,17,23,.85),0 0 2px rgba(13,17,23,.9)}
+:root[data-tema=dia]{--acab-hi:#0f1720;--acab-mut:#5d6878;--acab-txt:#1b2129;--acab-line:#d9dee5;--acab-cel:#3f7fbf;--acab-sombra:none}
+.acab{position:relative;padding:12px 28px 10px;border-bottom:1px solid var(--acab-line);text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,rgba(116,172,223,.14),transparent 65%)}
+:root[data-tema=dia] .acab{background:radial-gradient(ellipse at 50% 0%,rgba(116,172,223,.22),transparent 65%)}
+.acab .acab-tit,.acab .acab-der{position:relative;z-index:1}
+.acab-tit{display:flex;flex-direction:column;align-items:center}
+.acab h1.acab-h,.acab-tit h1.acab-h{margin:0;padding:0;display:flex;flex-direction:column;align-items:center;font-weight:400;font-size:inherit;line-height:normal;letter-spacing:normal;text-transform:none;gap:0;border:0;background:none}
+.acab-h .t-k{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-weight:600;font-size:18px;color:var(--acab-cel);letter-spacing:.02em;text-shadow:var(--acab-sombra)}
+.acab-h .t-m{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:34px;letter-spacing:-.01em;line-height:1.05;color:var(--acab-hi);text-shadow:var(--acab-sombra)}
+.acab-h .t-s{font-family:Inter,system-ui,sans-serif;font-weight:300;font-size:15px;letter-spacing:.5em;margin:4px 0 0 .5em;color:var(--acab-cel);text-shadow:var(--acab-sombra)}
+.acab-bandera{display:flex;width:120px;height:4px;margin-top:8px;border-radius:3px;overflow:hidden}
+.acab-bandera b{flex:1;background:#74acdf} .acab-bandera b:nth-child(2){background:#fff}
+:root[data-tema=dia] .acab-bandera b:nth-child(2){background:#e6eaf0}
+.acab-der{color:var(--acab-mut);font-size:12.5px;text-align:right;position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.acab-der b{color:var(--acab-txt)}
+@media (max-width:1000px){ .acab{padding:8px 16px 6px} .acab-h .t-m{font-size:22px} .acab-h .t-s{font-size:11px;letter-spacing:.35em} .acab-h .t-k{font-size:14px} .acab-bandera{margin-top:5px}
+  .acab-der{position:static;transform:none;align-items:center;text-align:center;margin-top:6px} }
+</style>
+
+</head>
+<body>
+<div class="acab">
+  <div class="acab-tit"><h1 class="acab-h"><span class="t-k">Mercado Argy de</span><span class="t-m">CEDEARS</span><span class="t-s">ACCIONES Y ETFs DEL EXTERIOR</span></h1><i class="acab-bandera"><b></b><b></b><b></b></i></div>
+  <div class="acab-der"><span>Actualizado <b id="hora">—</b></span><span>Precios en pesos, MEP y cable · BYMA 24 hs</span></div>
+</div>
+
+<main>
+  <div class="kpis" id="kpis"><div class="vacio">Cargando precios de BYMA…</div></div>
+
+  <div class="grid2c">
+    <section class="card">
+      <h2>Más operados</h2>
+      <p class="bajada">Los 10 CEDEARs con más volumen en pesos de la rueda. La variación en dólares sale de la especie D (MEP).</p>
+      <div class="scroll"><table id="top"></table></div>
+    </section>
+    <section class="card">
+      <h2>Los que más se movieron</h2>
+      <p class="bajada">Variación en pesos, entre los que operaron más de $ 10 millones.</p>
+      <div class="mov2" id="mov"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>CCL implícito por CEDEAR</h2>
+    <p class="bajada">Dólar cable que surge de cada CEDEAR (precio en pesos ÷ precio en cable) contra la mediana de los más líquidos. A la derecha, comprarlo en pesos sale más caro; a la izquierda, más barato. Los 30 más operados que tienen precio en cable.</p>
+    <div class="graf"><svg id="svg-ccl" viewBox="0 0 1000 700"></svg></div>
+  </section>
+
+  <section class="card">
+    <h2>Todos los CEDEARs</h2>
+    <p class="bajada">Tocá el título de una columna para ordenar. Precio US$: especie D (MEP). Var. US$: variación del día medida en dólares.</p>
+    <div class="solapas" id="solapas"><button data-s="acc" class="on">Acciones</button><button data-s="etf">ETFs</button>
+      <label><input type="checkbox" id="solo" checked> Solo los que operaron hoy</label>
+      <input type="search" id="buscar" placeholder="Buscar ticker o nombre…"></div>
+    <div class="tablabox"><table id="tabla"></table></div>
+    <p class="nota" id="nota"></p>
+  </section>
+</main>
+
+<footer>
+  Fuente: BYMA (datos públicos, unos 20 minutos de demora), liquidación a 24 hs. CCL y MEP implícitos, variaciones en dólares y comparaciones son cálculo propio.
+  <div class="disc">La información es de carácter informativo y no constituye una recomendación de inversión. · Autor: <b>@brandoniagustin</b></div>
+</footer>
+
+<script>
+const ETF = {SPY:"S&P 500",IVV:"S&P 500",RSP:"S&P 500 equiponderado",QQQ:"Nasdaq 100",DIA:"Dow Jones",IWM:"Russell 2000",IJH:"S&P 400 Mid Cap",
+  IVW:"S&P 500 Growth",IVE:"S&P 500 Value",VIG:"Dividendos crecientes",ACWI:"Acciones globales",EFA:"Países desarrollados",VEA:"Países desarrollados",IEUR:"Europa",
+  EEM:"Emergentes",IEMG:"Emergentes",EWZ:"Brasil",ILF:"Latinoamérica",FXI:"China grandes empresas",CQQQ:"China tecnología",EWJ:"Japón",EWY:"Corea del Sur",INDA:"India",
+  XLK:"Sector tecnología",XLF:"Sector financiero",XLE:"Sector energía",XLV:"Sector salud",XLY:"Consumo discrecional",XLP:"Consumo básico",XLI:"Sector industrial",
+  XLU:"Servicios públicos",XLB:"Materiales",XLC:"Comunicaciones",XLRE:"Real estate",SMH:"Semiconductores",IBB:"Biotecnología",CIBR:"Ciberseguridad",ITA:"Aeroespacial y defensa",
+  ARKK:"ARK Innovation",ICLN:"Energía limpia",URA:"Uranio",COPX:"Mineras de cobre",XME:"Metales y minería",REMX:"Tierras raras",GDX:"Mineras de oro",
+  GLD:"Oro",SLV:"Plata",USO:"Petróleo",DBA:"Agro",GSG:"Commodities",IBIT:"Bitcoin",ETHA:"Ethereum",VXX:"Volatilidad (VIX)",
+  SH:"S&P 500 inverso",PSQ:"Nasdaq 100 inverso",SPXL:"S&P 500 apalancado x3",TQQQ:"Nasdaq 100 apalancado x3"};
+const NOM = {AAPL:"Apple",MSFT:"Microsoft",NVDA:"Nvidia",GOOGL:"Alphabet",AMZN:"Amazon",META:"Meta",TSLA:"Tesla",AVGO:"Broadcom",AMD:"AMD",INTC:"Intel",
+  MU:"Micron",ORCL:"Oracle",IBM:"IBM",CSCO:"Cisco",QCOM:"Qualcomm",TSM:"TSMC",ASML:"ASML",ADBE:"Adobe",CRM:"Salesforce",NFLX:"Netflix",PLTR:"Palantir",
+  PANW:"Palo Alto",UBER:"Uber",SHOP:"Shopify",SPOT:"Spotify",PYPL:"PayPal",SQ:"Block",XYZ:"Block",COIN:"Coinbase",MSTR:"Strategy",RBLX:"Roblox",SNOW:"Snowflake",
+  MELI:"MercadoLibre",GLOB:"Globant",NU:"Nu Holdings",DESP:"Despegar",STNE:"StoneCo",PAGS:"PagSeguro",JMIA:"Jumia",BABA:"Alibaba",JD:"JD.com",BIDU:"Baidu",PDD:"PDD",
+  SE:"Sea",VIST:"Vista Energy",PBR:"Petrobras",VALE:"Vale",ITUB:"Itaú",BBD:"Bradesco",ERJ:"Embraer",XOM:"Exxon Mobil",CVX:"Chevron",SLB:"Schlumberger",OXY:"Occidental",
+  SHEL:"Shell",BP:"BP",JPM:"JPMorgan",BAC:"Bank of America",C:"Citigroup",WFC:"Wells Fargo",GS:"Goldman Sachs",MS:"Morgan Stanley",V:"Visa",MA:"Mastercard",AXP:"American Express",
+  BRKB:"Berkshire Hathaway",KO:"Coca-Cola",PEP:"PepsiCo",MCD:"McDonald's",SBUX:"Starbucks",WMT:"Walmart",COST:"Costco",PG:"Procter & Gamble",NKE:"Nike",DIS:"Disney",
+  HD:"Home Depot",JNJ:"Johnson & Johnson",PFE:"Pfizer",MRK:"Merck",ABBV:"AbbVie",LLY:"Eli Lilly",MRNA:"Moderna",UNH:"UnitedHealth",BA:"Boeing",CAT:"Caterpillar",
+  GE:"GE Aerospace",F:"Ford",GM:"General Motors",T:"AT&T",VZ:"Verizon",GOLD:"Barrick",NEM:"Newmont",HMY:"Harmony Gold",AU:"AngloGold",RIO:"Rio Tinto",BHP:"BHP",
+  ANF:"Abercrombie & Fitch",SNDK:"SanDisk",NBIS:"Nebius",CRWV:"CoreWeave",IREN:"IREN",HUT:"Hut 8",RGTI:"Rigetti",VST:"Vistra",SATL:"Satellogic",BB:"BlackBerry",
+  ARM:"Arm",SMCI:"Super Micro",DELL:"Dell",HPQ:"HP",TXN:"Texas Instruments",AMAT:"Applied Materials",LRCX:"Lam Research",NOW:"ServiceNow",INTU:"Intuit",ABNB:"Airbnb",
+  SAP:"SAP",SONY:"Sony",TM:"Toyota",NVO:"Novo Nordisk",AZN:"AstraZeneca",LMT:"Lockheed Martin",RTX:"RTX",DE:"Deere",MMM:"3M",ZM:"Zoom",HOOD:"Robinhood",SOFI:"SoFi",B:"Barrick",ARCO:"Arcos Dorados",OKLO:"Oklo",ONDS:"Ondas",NTRA:"Natera",KEP:"Korea Electric",TWLO:"Twilio"};
+
+const $ = s => document.querySelector(s);
+const nf = (v,d=2) => v==null||isNaN(v) ? "—" : Number(v).toLocaleString("es-AR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pcTxt = (v,d=2) => v==null||isNaN(v) ? '<span class="flat">—</span>' : `<span class="${v>0?"up":v<0?"down":"flat"}">${v>0?"▲":v<0?"▼":"■"} ${nf(Math.abs(v),d)}%</span>`;
+const mm = v => v==null ? "—" : v>=1e9 ? nf(v/1e9,1)+" mil M" : nf(v/1e6,1)+" M";
+const mediana = a => { const s=[...a].sort((x,y)=>x-y), n=s.length; return n ? (n%2 ? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2) : null; };
+const hoyAR = () => new Date().toLocaleDateString("en-CA",{timeZone:"America/Argentina/Buenos_Aires"});
+const URL_CD = "https://open.bymadata.com.ar/vanoms-be-core/rest/api/bymadata/free/cedears";
+
+let F=[], MED={ccl:null,mep:null}, SOL="acc", ORD={k:"vol",dir:-1};
+
+// arma una fila por CEDEAR juntando las especies en pesos, MEP (D) y cable (C)
+function armar(d){
+  const A=d.filter(x=>x.denominationCcy==="ARS"),
+        U=new Map(d.filter(x=>x.denominationCcy==="USD").map(x=>[x.symbol,x])),
+        E=new Map(d.filter(x=>x.denominationCcy==="EXT").map(x=>[x.symbol,x]));
+  const par=(M,s,suf)=>M.get(s+"."+suf)||M.get(s+suf)||null;
+  const op=q=>q&&q.volume>0, px=q=>q?(q.trade||q.closingPrice||q.previousClosingPrice||null):null;
+  const vr=q=>op(q)&&q.previousClosingPrice ? ((q.trade||q.closingPrice)/q.previousClosingPrice-1)*100 : null;
+  const out=A.map(a=>{ const D=par(U,a.symbol,"D"), C=par(E,a.symbol,"C");
+    return { s:a.symbol, etf:a.symbol in ETF, nom:ETF[a.symbol]||NOM[a.symbol]||"", p:px(a), v:vr(a), vol:a.volumeAmount||0, op:op(a), hora:op(a)?a.tradeHour:"",
+      pd:px(D), vd: vr(D)!=null ? vr(D) : vr(C),
+      ccl: op(a)&&op(C) ? px(a)/px(C) : null, mep: op(a)&&op(D) ? px(a)/px(D) : null,
+      liqC: op(a)&&a.volumeAmount>=5e6&&op(C)&&C.volumeAmount>=2000, liqD: op(a)&&a.volumeAmount>=5e6&&op(D)&&D.volumeAmount>=2000 };
+  });
+  MED.ccl=mediana(out.filter(x=>x.liqC).map(x=>x.ccl)); MED.mep=mediana(out.filter(x=>x.liqD).map(x=>x.mep));
+  out.forEach(x=>{ if(x.ccl&&MED.ccl){ const r=x.ccl/MED.ccl; x.dev = r>0.6&&r<1.6 ? (r-1)*100 : null; } else x.dev=null; });
+  return out;
+}
+
+async function cargar(){
+  const d = await fetch(URL_CD,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({excludeZeroPxAndQty:false,T2:false,T1:true,T0:false})}).then(r=>r.json()).catch(()=>[]);
+  const lista = Array.isArray(d) ? d : (d.data||[]);
+  if(!lista.length){ $("#kpis").innerHTML='<div class="vacio">No se pudieron leer los precios de BYMA. Probá de nuevo en un rato.</div>'; return; }
+  F = armar(lista);
+  kpis(); masOp(); mov(); grafCCL(); tabla();
+  const h = F.filter(x=>x.hora).map(x=>x.hora).sort().pop();
+  $("#hora").textContent = new Date().toLocaleString("es-AR",{day:"2-digit",month:"short",timeZone:"America/Argentina/Buenos_Aires"}) + (h ? " · último operado "+h.slice(0,5) : "");
+}
+
+function kpis(){
+  const op=F.filter(x=>x.op), vol=op.reduce((s,x)=>s+x.vol,0), sube=op.filter(x=>x.v>0).length, baja=op.filter(x=>x.v<0).length, t=[...op].sort((a,b)=>b.vol-a.vol)[0];
+  const nC=F.filter(x=>x.liqC).length, nD=F.filter(x=>x.liqD).length;
+  let h=`<div class="kpi"><span class="n">Volumen operado</span><span class="s">en pesos, todas las especies</span><span class="v">$ ${mm(vol)}</span><span class="d"><span>${op.length} CEDEARs con operaciones</span></span></div>`;
+  h+=`<div class="kpi"><span class="n">CCL implícito</span><span class="s">mediana de ${nC} CEDEARs líquidos</span><span class="v">$ ${nf(MED.ccl)}</span><span class="d"><span>precio en $ ÷ precio en cable</span></span></div>`;
+  h+=`<div class="kpi"><span class="n">MEP implícito</span><span class="s">mediana de ${nD} CEDEARs líquidos</span><span class="v">$ ${nf(MED.mep)}</span><span class="d"><span>canje ${MED.ccl&&MED.mep?nf((MED.ccl/MED.mep-1)*100,1)+"%":"—"}</span></span></div>`;
+  h+=`<div class="kpi"><span class="n">Amplitud</span><span class="s">en pesos, frente al cierre anterior</span><span class="v"><span class="up">▲ ${sube}</span> <small>·</small> <span class="down">▼ ${baja}</span></span><span class="d"><span>${op.length-sube-baja} sin cambios</span></span></div>`;
+  if(t) h+=`<div class="kpi"><span class="n">Más operado</span><span class="s">${t.nom||"&nbsp;"}</span><span class="v">${t.s}</span><span class="d"><span>$ ${mm(t.vol)}</span>${pcTxt(t.v)}</span></div>`;
+  $("#kpis").innerHTML=h;
+}
+const tk = x => `<td class="tk">${x.s}${x.nom?`<small>${x.nom}</small>`:""}</td>`;
+function masOp(){
+  const L=F.filter(x=>x.op).sort((a,b)=>b.vol-a.vol).slice(0,10);
+  $("#top").innerHTML=`<thead><tr><th>CEDEAR</th><th>Precio $</th><th>Var. $</th><th>Var. US$</th><th>Volumen $</th></tr></thead><tbody>`+
+    L.map(x=>`<tr>${tk(x)}<td>${nf(x.p)}</td><td>${pcTxt(x.v)}</td><td>${pcTxt(x.vd)}</td><td>${mm(x.vol)}</td></tr>`).join("")+`</tbody>`;
+}
+function mov(){
+  const L=F.filter(x=>x.op&&x.vol>=1e7&&x.v!=null).sort((a,b)=>b.v-a.v);
+  const su=L.filter(x=>x.v>0).slice(0,6), ba=L.filter(x=>x.v<0).reverse().slice(0,6);
+  const t=(A,txt)=>A.length?`<table><tbody>${A.map(x=>`<tr><td class="tk">${x.s}</td><td>${pcTxt(x.v)}</td><td><small>US$ </small>${pcTxt(x.vd)}</td></tr>`).join("")}</tbody></table>`:`<div class="vacio">${txt}</div>`;
+  $("#mov").innerHTML=`<div><h3>Más suben</h3>${t(su,"Ninguno sube")}</div><div><h3>Más bajan</h3>${t(ba,"Ninguno baja")}</div>`;
+}
+function grafCCL(){
+  const L=F.filter(x=>x.dev!=null&&x.liqC).sort((a,b)=>b.vol-a.vol).slice(0,30).sort((a,b)=>b.dev-a.dev), svg=$("#svg-ccl");
+  if(!L.length){ svg.outerHTML='<div class="vacio" id="svg-ccl">Todavía no hay suficientes operaciones en cable.</div>'; return; }
+  const rh=22, top=26, H=top+L.length*rh+10, cx=520, mx=Math.max(1,...L.map(x=>Math.abs(x.dev))), esc=330/mx;
+  let g=`<line x1="${cx}" y1="14" x2="${cx}" y2="${H-6}" stroke="var(--line2)" stroke-width="1.5"/>
+    <text x="${cx}" y="12" text-anchor="middle" font-size="12" fill="var(--mut)">mediana $ ${nf(MED.ccl)}</text>
+    <text x="${cx-14}" y="12" text-anchor="end" font-size="12" fill="var(--t-up2)" dx="-80">← más barato en pesos</text>
+    <text x="${cx+14}" y="12" font-size="12" fill="var(--t-red2)" dx="80">más caro en pesos →</text>`;
+  L.forEach((x,i)=>{ const y=top+i*rh, w=Math.abs(x.dev)*esc, col=x.dev>=0?"var(--down)":"var(--up)", x0=x.dev>=0?cx:cx-w;
+    g+=`<text x="90" y="${y+15}" font-size="13" font-weight="700" fill="var(--txt)">${x.s}</text>
+      <rect x="${x0}" y="${y+4}" width="${Math.max(w,1.5)}" height="${rh-8}" rx="3" fill="${col}" opacity=".8"/>
+      <text x="${x.dev>=0?cx+w+6:cx-w-6}" y="${y+15}" font-size="12" text-anchor="${x.dev>=0?"start":"end"}" fill="var(--mut)">$ ${nf(x.ccl)} · ${x.dev>=0.05?"+":""}${nf(Math.abs(x.dev)<0.05?0:x.dev,1)}%</text>`; });
+  svg.setAttribute("viewBox",`0 0 1000 ${H}`); svg.innerHTML=g;
+}
+const COLS=[["s","CEDEAR"],["p","Precio $"],["v","Var. $"],["pd","Precio US$"],["vd","Var. US$"],["ccl","CCL impl."],["dev","vs mediana"],["vol","Volumen $"],["hora","Hora"]];
+function tabla(){
+  const q=$("#buscar").value.trim().toUpperCase(), solo=$("#solo").checked;
+  let L=F.filter(x=>(SOL==="etf")===x.etf && (!solo||x.op) && (!q || x.s.includes(q) || x.nom.toUpperCase().includes(q)));
+  const k=ORD.k; L.sort((a,b)=>{ const A=a[k], B=b[k]; if(A==null&&B==null) return 0; if(A==null) return 1; if(B==null) return -1; return (typeof A==="string"?A.localeCompare(B):A-B)*ORD.dir; });
+  const dev=v=>v==null?'<span class="flat">—</span>':`<span class="${v>0.3?"cara":v<-0.3?"barata":"flat"}">${v>=0.05?"+":""}${nf(Math.abs(v)<0.05?0:v,1)}%</span>`;
+  $("#tabla").innerHTML=`<thead><tr>${COLS.map(([c,t])=>`<th data-k="${c}" class="${c===k?"ord":""}">${t}${c===k?(ORD.dir>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>`+
+    (L.length ? L.map(x=>`<tr>${tk(x)}<td>${nf(x.p)}</td><td>${pcTxt(x.v)}</td><td>${x.pd?nf(x.pd):"—"}</td><td>${pcTxt(x.vd)}</td><td>${x.ccl?nf(x.ccl):"—"}</td><td>${dev(x.dev)}</td><td>${x.vol?mm(x.vol):"—"}</td><td><small>${x.hora?x.hora.slice(0,5):""}</small></td></tr>`).join("")
+      : `<tr><td colspan="9" class="vacio">No hay CEDEARs que coincidan.</td></tr>`)+`</tbody>`;
+  $("#nota").textContent=`${L.length} ${SOL==="etf"?"ETFs":"acciones"}. "vs mediana": cuánto más caro (+) o más barato (−) está el CCL implícito de cada uno frente a la mediana de $ ${nf(MED.ccl)}. Con poco volumen en cable, el dato puede no ser representativo.`;
+}
+$("#tabla").onclick=e=>{ const th=e.target.closest("th[data-k]"); if(!th) return; const k=th.dataset.k; ORD = ORD.k===k ? {k,dir:-ORD.dir} : {k,dir:k==="s"?1:-1}; tabla(); };
+$("#solapas").onclick=e=>{ const b=e.target.closest("button[data-s]"); if(!b) return; SOL=b.dataset.s; document.querySelectorAll("#solapas button").forEach(x=>x.classList.toggle("on",x===b)); tabla(); };
+$("#buscar").oninput=tabla; $("#solo").onchange=tabla;
+cargar();
+// durante la rueda se actualiza cada 2 minutos
+setInterval(()=>{ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const m=(+p.hour%24)*60+(+p.minute); if(!["Sat","Sun"].includes(p.weekday) && m>=650 && m<=1050) cargar(); }, 120000);
+</script>
+<script src="/nav.js"></script>
+</body>
+</html>
