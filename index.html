@@ -104,10 +104,12 @@
   .acab-der{position:static;transform:none;align-items:center;text-align:center;margin-top:6px} }
 </style>
 
+<style>.aviso-legal{margin:12px auto 0;padding-top:10px;border-top:1px solid rgba(128,128,128,.28);text-align:center;font-size:12px;line-height:1.6;max-width:980px}.aviso-legal b{font-weight:600}</style>
+<style>.leyenda-autor{margin:4px 0 0;text-align:center;font-size:12px;font-style:italic;opacity:.72;line-height:1.5}.leyenda-autor span{white-space:nowrap}</style>
 </head>
 <body>
 <div class="acab">
-  <div class="acab-tit"><h1 class="acab-h"><span class="t-k">Mercado Argy de</span><span class="t-m">CEDEARS</span><span class="t-s">ACCIONES Y ETFs DEL EXTERIOR</span></h1><i class="acab-bandera"><b></b><b></b><b></b></i></div>
+  <div class="acab-tit"><h1 class="acab-h"><span class="t-k">Mercado Argy</span><span class="t-m">CEDEARS</span><span class="t-s">ACCIONES Y ETFs DEL EXTERIOR</span></h1><i class="acab-bandera"><b></b><b></b><b></b></i><p class="leyenda-autor">La información es de carácter informativo y no constituye una recomendación de inversión. · <span>Autor: @brandoniagustin</span></p></div>
   <div class="acab-der"><span>Actualizado <b id="hora">—</b></span><span>Precios en pesos, MEP y cable · BYMA 24 hs</span></div>
 </div>
 
@@ -146,7 +148,7 @@
 
 <footer>
   Fuente: BYMA (datos públicos, unos 20 minutos de demora), liquidación a 24 hs. CCL y MEP implícitos, variaciones en dólares y comparaciones son cálculo propio.
-  <div class="disc">La información es de carácter informativo y no constituye una recomendación de inversión. · Autor: <b>@brandoniagustin</b></div>
+  <div class="aviso-legal">La información es de carácter informativo y no constituye una recomendación de inversión.<br>Informe elaborado por <b>Agustín Brandoni</b>, Contador Público, Magíster en Finanzas e idóneo en mercado de capitales, en base a información pública de BYMA.</div>
 </footer>
 
 <script>
@@ -271,5 +273,8 @@ setInterval(()=>{ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{ti
   const m=(+p.hour%24)*60+(+p.minute); if(!["Sat","Sun"].includes(p.weekday) && m>=650 && m<=1050) cargar(); }, 120000);
 </script>
 <script src="/nav.js"></script>
+<style>.acab{position:sticky;top:var(--navh,45px);z-index:40;background:radial-gradient(ellipse at 50% 0%,rgba(116,172,223,.22),transparent 65%),var(--bg);box-shadow:0 1px 0 var(--line,rgba(128,128,128,.25))}
+section[id],div[id].bloque,h2[id]{scroll-margin-top:calc(var(--navh,45px) + var(--cabh,140px) + 10px)}</style>
+<script>(function(){ const cab=document.querySelector(".acab"); if(!cab) return; const f=()=>{ const n=document.getElementById("bnav"), r=document.documentElement.style; r.setProperty("--navh",(n?n.offsetHeight:0)+"px"); r.setProperty("--cabh",cab.offsetHeight+"px"); }; f(); setTimeout(f,600); addEventListener("resize",f); addEventListener("load",f); })();</script>
 </body>
 </html>
