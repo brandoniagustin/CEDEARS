@@ -202,12 +202,17 @@ function armar(d){
 
 async function cargar(){
   const d = await fetch(URL_CD,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({excludeZeroPxAndQty:false,T2:false,T1:true,T0:false})}).then(r=>r.json()).catch(()=>[]);
-  const lista = Array.isArray(d) ? d : (d.data||[]);
+  let lista = Array.isArray(d) ? d : (d.data||[]), foto = null;
+  if(!lista.some(x=>x.volume>0)){   // fin de semana o feriado: foto del último cierre de BYMA que guarda el bot del podcast
+    const F = await fetch("/Podcast/data/byma_cierre.json?v="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+    if(F && F.cedears && F.cedears.length){ lista = F.cedears; foto = F.fecha; }
+  }
   if(!lista.length){ $("#kpis").innerHTML='<div class="vacio">No se pudieron leer los precios de BYMA. Probá de nuevo en un rato.</div>'; return; }
   F = armar(lista);
   kpis(); masOp(); mov(); grafCCL(); tabla();
   const h = F.filter(x=>x.hora).map(x=>x.hora).sort().pop();
-  $("#hora").textContent = new Date().toLocaleString("es-AR",{day:"2-digit",month:"short",timeZone:"America/Argentina/Buenos_Aires"}) + (h ? " · último operado "+h.slice(0,5) : "");
+  $("#hora").textContent = foto ? "cierre del " + foto.slice(8,10)+"/"+foto.slice(5,7)
+    : new Date().toLocaleString("es-AR",{day:"2-digit",month:"short",timeZone:"America/Argentina/Buenos_Aires"}) + (h ? " · último operado "+h.slice(0,5) : "");
 }
 
 function kpis(){
